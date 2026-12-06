@@ -11,7 +11,7 @@ case $player_from_player_name in
         hyprctl dispatch 'hl.dsp.workspace.toggle_special("tidal")'
     ;;
 
-    'chromium')
+    'ytmdesktop')
         hyprctl dispatch 'hl.dsp.workspace.toggle_special("music.youtube")'
     ;;
 

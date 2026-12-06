@@ -51,7 +51,7 @@ local musicSelector =
 local tidal =
 	"pgrep tidal-hifi > /dev/null 2>&1 && hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"tidal\")' || tidal-hifi"
 local ytmusic =
-	"hyprctl clients | grep YouTube Music > /dev/null 2>&1 && hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"music.youtube\")' || youtube-music-desktop-app"
+	"pgrep -f youtube-music-desktop-app > /dev/null 2>&1 && hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"music.youtube\")' || youtube-music-desktop-app"
 local fileManager =
 	"pgrep nautilus > /dev/null 2>&1 && hyprctl dispatch 'hl.dsp.focus({ window = \"class:^(org.gnome.Nautilus)$\"})' | grep ok || nautilus"
 local browser =
@@ -360,7 +360,7 @@ local suppressMaximizeRule = hl.window_rule({
 
 --Automatically open the music apps, Easy Effects, OBS, and Pwvucontrol to their own special workspaces
 hl.window_rule({ match = { class = "^(tidal-hifi)$" }, workspace = "special:tidal" })
-hl.window_rule({ match = { initial_title = "Youtube Music.*" }, workspace = "special:music.youtube" })
+hl.window_rule({ match = { class = "^(youtube-music-desktop-app)$" }, workspace = "special:music.youtube" })
 hl.window_rule({ match = { class = "^(com.github.wwmm.easyeffects)$" }, workspace = "special:audio" })
 hl.window_rule({ match = { class = "^(com.saivert.pwvucontrol)$" }, workspace = "special:volumecontrol" })
 hl.window_rule({ match = { class = "^(com.obsproject.Studio)$" }, workspace = "special:obs" })
@@ -402,7 +402,7 @@ hl.window_rule({
 	opacity = "1.0 override",
 })
 
---Same for scrcpy (this is more useful if you do Android app development)
+--Same for scrcpy
 hl.window_rule({
 	name = "Scrcpy",
 	match = {
@@ -418,6 +418,23 @@ hl.window_rule({
 		12,
 	},
 	opacity = "1.0 override",
+})
+
+hl.window_rule({
+	name = "xdg portal fix",
+	match = {
+		class = "^(xdg-desktop-portal-gtk)$",
+	},
+
+	float = true,
+	size = {
+		"monitor_w/4",
+		"monitor_h-55",
+	},
+	move = {
+		"(monitor_w/2)-window_w/2",
+		12,
+	},
 })
 
 hl.on("hyprland.start", function()

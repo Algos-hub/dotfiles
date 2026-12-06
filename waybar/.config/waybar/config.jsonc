@@ -59,7 +59,7 @@
   "network": {
     "format-wifi": "{essid} ({signalStrength}%) ",
     // "format-ethernet": "{ifname}: <span color='white'>{gwaddr}</span>",
-    "format-ethernet": "Leaked IP: <span color='white'>{gwaddr}</span>",
+    "format-ethernet": "Leaked IP: <span color='white'>{ipaddr}</span>",
     "format-linked": "{ifname} (No IP) ",
     "format-disconnected": "Disconnected ⚠",
     "tooltip": false,

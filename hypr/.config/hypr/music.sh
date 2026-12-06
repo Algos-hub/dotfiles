@@ -8,8 +8,8 @@ if [[ "$current_player" ]] then
             pgrep tidal-hifi > /dev/null 2>&1 && hyprctl dispatch 'hl.dsp.workspace.toggle_special("tidal")' || tidal-hifi
             ;;
 
-        'chromium')
-            hyprctl clients | grep YouTube Music > /dev/null 2>&1 && hyprctl dispatch 'hl.dsp.workspace.toggle_special("music.youtube")' || youtube-music-desktop-app
+        'ytmdesktop')
+            pgrep -f youtube-music-desktop-app > /dev/null 2>&1 && hyprctl dispatch 'hl.dsp.workspace.toggle_special("music.youtube")' || youtube-music-desktop-app
             ;;
 
         'rhythmbox')
